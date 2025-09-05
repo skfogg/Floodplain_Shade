@@ -1,4 +1,4 @@
-library(lubridate)
+library("lubridate")
 library("raster")
 library("akima")
 
@@ -88,13 +88,18 @@ sunshadeDiffsInterp <- mapply(interp,
 sunshadeDiffRasters <- mapply(raster,
                            sunshadeDiffsInterp)
 
-png("plots/diff_sun_shade_heatmaps_k100_shady.png", 
-    width = 800*5,
-    height = 1200*5, res = 72*5)
-par(mfrow = c(4,1),
-    mar = c(3,3,1,3),
-    cex.axis = 1.5)
 for(i in 1:4){
+png(paste0("plots/diff_sun_shade_heatmaps_k100_shady_2.", i, ".png"), 
+    width = 800*5,
+    height = 500*5, ### 1200*5
+    res = 72*5)
+# par(mfrow = c(4,1),
+#     mar = c(3,3,1,3),
+#     cex.axis = 1.5)
+par(cex.lab = 4,
+    cex.axis = 1.5,
+    mar = c(3,3,3,6))
+
   plot(sunshadeDiffRasters[[i]],
        asp = 0,
        col = hcl.colors(19, "Blue-Red 3")[2:19],
@@ -107,16 +112,18 @@ for(i in 1:4){
        labels = c("J", "F", "M", "A", "M", "J", 
                   "J", "A", "S", "O", "N", "D"),
        cex = 1.5)
+  dev.off()
 }
-dev.off()
 
-png("plots/diff_sun_shade_heatmaps_k400_shady.png", 
-    width = 800*5,
-    height = 1200*5, res = 72*5)
-par(mfrow = c(4,1),
-    mar = c(3,3,1,3),
-    cex.axis = 1.5)
+
 for(i in 5:8){
+  png(paste0("plots/diff_sun_shade_heatmaps_k400_shady_2.", i-4, ".png"), 
+      width = 800*5,
+      height = 500*5, ### 1200*5
+      res = 72*5)
+  par(cex.lab = 4,
+      cex.axis = 1.5,
+      mar = c(3,3,3,6))
   plot(sunshadeDiffRasters[[i]],
        asp = 0, 
        col = hcl.colors(19, "Blue-Red 3")[2:19],
@@ -128,8 +135,9 @@ for(i in 5:8){
        labels = c("J", "F", "M", "A", "M", "J", 
                   "J", "A", "S", "O", "N", "D"),
        cex = 1.5)
+  dev.off()
 }
-dev.off()
+
 
 #### MAKE AN ACCURATE LEGEND ####
 fullrange <- hcl.colors(19, "Blue-Red 3")[2:19]

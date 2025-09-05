@@ -182,6 +182,28 @@ text(rep(4.72, times = 6), seq(11.0, 0, by = -2),
      cex = 0.65,
      adj = 1)
 mtext("Month", side = 3, line = 0)
+
+
+png("plots/compare_diel_thickness_and_shade_legend_2.png",
+    height = 230*5,
+    width = 400*5,
+    res = 72*5)
+plot(rep(5, times = length(days_id)), 
+     0:(length(days_id)-1), 
+     bty = "n",
+     col = hcl.colors(24,"Fall", rev = T)[days_id],
+     pch = 175,
+     cex = 5,
+     xaxt = "n",
+     yaxt = "n",
+     ylab = "",
+     xlab = "",
+     ylim = c(-1,5))
+text(rep(4.72, times = 5), seq(4, 0, by = -1), 
+     c("Jan-16", "Apr-1", "Jun-15", "Aug-29", "Nov-12"), 
+     cex = 0.9,
+     adj = 1)
+mtext("Day", side = 3, line = 0)
 dev.off()
 
 

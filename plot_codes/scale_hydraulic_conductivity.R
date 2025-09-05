@@ -139,3 +139,57 @@ points(colMeans(k400_0.5_sunny[listofHZidx[[1]],,2]) ~ k100_0.5_sunny_s[,1,1,"X"
        col = "green")
 
 dev.off()
+
+
+
+
+
+
+## top 
+for(i in 1:36){
+  
+}
+i = 12
+plot(k100_0.5_sunny[i,,12] ~ I(k100_0.5_sunny_s[,1,1,"X"]*4),
+     # ylim = c(2,15),
+     xlim = c(0,2000),
+     main = "0.5m scaled: sunny",
+     xlab = "Flow path length",
+     ylab = "Temperature")
+points(k400_0.5_sunny[i,,12] ~ k100_0.5_sunny_s[,1,1,"X"], 
+       col = "green")
+
+
+plot(k100_0.5_sunny[listofHZidx[[1]][1],,12] ~ I(k100_0.5_sunny_s[,1,1,"X"]*4),
+     type = "l",
+     ylim = c(10,20),
+     xlim = c(0,2000))
+mapply(function(z,c) lines(k100_0.5_sunny[z,,12] ~ I(k100_0.5_sunny_s[,1,1,"X"]*4), col = c),
+       listofHZidx[[1]],
+       hcl.colors(length(listofHZidx[[1]])))
+
+plot(k400_0.5_sunny[listofHZidx[[1]][1],,12] ~ I(k100_0.5_sunny_s[,1,1,"X"]),
+     type = "l",
+     ylim = c(10,20),
+     xlim = c(0,2000))
+mapply(function(z,c) lines(k400_0.5_sunny[z,,12] ~ I(k100_0.5_sunny_s[,1,1,"X"]), col = c),
+       listofHZidx[[1]],
+       hcl.colors(length(listofHZidx[[1]])))
+
+
+day <- 1
+plot(k100_0.5_sunny[listofHZidx[[1]][1],,day] ~ I(k100_0.5_sunny_s[,1,1,"X"]*4),
+     type = "l",
+     ylim = c(0,20),
+     xlim = c(0,2000))
+mapply(function(z,c) lines(k100_0.5_sunny[z,,day] ~ I(k100_0.5_sunny_s[,1,1,"X"]*4), col = c),
+       listofHZidx[[1]],
+       rep("black", length(listofHZidx[[1]])))
+
+plot(k400_0.5_sunny[listofHZidx[[1]][1],,day] ~ I(k100_0.5_sunny_s[,1,1,"X"]),
+     type = "l",
+     ylim = c(0,20),
+     xlim = c(0,2000))
+mapply(function(z,c) lines(k400_0.5_sunny[z,,day] ~ I(k100_0.5_sunny_s[,1,1,"X"]), col = c),
+       listofHZidx[[1]],
+       rep("green", length(listofHZidx[[1]])))
